@@ -94,14 +94,14 @@ the pack-tool stages. The Peanuts 0.1.8 merge (distribution `dist/duet-20261125`
 upstream's 0.1.8 games (among them LEGO City Undercover, SPY×ANYA Operation Memories,
 Captain Toad: Treasure Tracker, Minecraft Dungeons II, Super Mario RPG and Viewfinder) and
 this fork's Batman: Arkham Knight 1.0.5. Sky 1st Chapter keeps its 1.0.4, 1.0.7 and Odin 1.0.8
-builds, each with its own shader keys. The catalog contains 100 Switch 1 and 10 Switch 2 programs
-(134 registered builds). Hogwarts Legacy still requires the supported 1.0.5 update.
+builds, each with its own shader keys. The catalog contains 163 Switch 1 and 10 Switch 2 programs
+(201 registered builds). Hogwarts Legacy still requires the supported 1.0.5 update.
 
 From this repository's root, with `P` and `B` set to clean, separately owned
 checkouts of `tapionallanaire/peanuts-native` and `tapionallanaire/banana-native`:
 
 ```sh
-git -C "$P" switch --detach 66b66852457b91853bd788537ee1339a59364e66 &&
+git -C "$P" switch --detach d23d8960ab0932c9f3d6725a0eda300b6470645b &&
 git -C "$B" switch --detach cff4c2227c44475e5d4a4bf9460bff4f6ec3b108 &&
 python tools/duo/native-support-catalog.py --peanuts "$P" --banana "$B"
 ```
@@ -124,6 +124,14 @@ the left edge, so the in-game panel opens from the right. The translator front h
 chain moves to `3358d7fbd4fe` with no in-place hop, so every prepared library is made again on its next
 Prepare (Hogwarts Legacy translates two shaders through its delta manifest); Fantasy Life i and Sea of
 Stars also rewrite their code.
+Distribution `dist/duet-20261202` (`d23d8960`) merges upstream Peanuts Native 0.1.10 (`ee7947e01`) into
+`a13bcaaaa` (private main: Bayonetta 3 cutscene sync, XCDE 60 fps, Borderlands 3, Hogwarts Hogsmeade,
+direct NSP/XCI stage 2, packaged tile layout, stub-base import). The catalog grows to 163 Switch 1 and
+10 Switch 2 programs (201 registered builds, +63 Switch 1 titles / +67 builds from 0.1.10 and private
+main; nothing removed). The Vulkan shader chain moves to `e695eed83dd7` (`DMSH_CHAIN` `84ffd3b6f30c` and
+ABI `288a138fa7d1` unchanged), and `ue_malloc.py` changes the rewriter digest, so prepared Switch 1 packs
+rewrite code and refresh shaders on their next start (Hogwarts Legacy translates two shaders through its
+`3358d7fbd4fe -> e695eed83dd7` delta manifest).
 Banana is unchanged on `dist/duet-20261121`. Pass `-PduetPeanutsSourceDir="$P"` and
 `-PduetBananaSourceDir="$B"` using absolute paths. Generate each pack-tool stage
 from its corresponding checkout: a matching catalog alone does not authenticate
@@ -144,10 +152,10 @@ lines of `peanuts.rev` with the README pin above whenever Peanuts is synchronize
 
 The combined Peanuts translator retains the Hogwarts Legacy bindless-local
 handle fix and private Vulkan fixes. New packs use `DMSH_CHAIN` `84ffd3b6f30c`
-and `DMSH_VK_CHAIN` `3358d7fbd4fe` (ABI `288a138fa7d1`). Prepare checks exact-build shader
+and `DMSH_VK_CHAIN` `e695eed83dd7` (ABI `288a138fa7d1`). Prepare checks exact-build shader
 coverage before reuse. The rebuilt Hogwarts 1.0.5 reference has 65,045 keys and 83,431
 Vulkan 1.3 validated modules, with the same two reviewed omissions; its entries match the
-`0826c32ac311` library, so prepared Hogwarts libraries translate only those two.
+`3358d7fbd4fe` library, so prepared Hogwarts libraries translate only those two.
 
 For Three Houses 1.2.0, Compile & play captures the nine startup shaders from
 the selected game on the device. The capture process uses a disposable save;
