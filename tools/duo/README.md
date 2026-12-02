@@ -101,7 +101,7 @@ From this repository's root, with `P` and `B` set to clean, separately owned
 checkouts of `tapionallanaire/peanuts-native` and `tapionallanaire/banana-native`:
 
 ```sh
-git -C "$P" switch --detach d23d8960ab0932c9f3d6725a0eda300b6470645b &&
+git -C "$P" switch --detach d141301e082c1057ac1a169e3ea96ef175efc171 &&
 git -C "$B" switch --detach cff4c2227c44475e5d4a4bf9460bff4f6ec3b108 &&
 python tools/duo/native-support-catalog.py --peanuts "$P" --banana "$B"
 ```
@@ -124,7 +124,7 @@ the left edge, so the in-game panel opens from the right. The translator front h
 chain moves to `3358d7fbd4fe` with no in-place hop, so every prepared library is made again on its next
 Prepare (Hogwarts Legacy translates two shaders through its delta manifest); Fantasy Life i and Sea of
 Stars also rewrite their code.
-Distribution `dist/duet-20261202` (`d23d8960`) merges upstream Peanuts Native 0.1.10 (`ee7947e01`) into
+Distribution `dist/duet-20261202` (`d141301e`) merges upstream Peanuts Native 0.1.10 (`ee7947e01`) into
 `a13bcaaaa` (private main: Bayonetta 3 cutscene sync, XCDE 60 fps, Borderlands 3, Hogwarts Hogsmeade,
 direct NSP/XCI stage 2, packaged tile layout, stub-base import). The catalog grows to 163 Switch 1 and
 10 Switch 2 programs (201 registered builds, +63 Switch 1 titles / +67 builds from 0.1.10 and private
