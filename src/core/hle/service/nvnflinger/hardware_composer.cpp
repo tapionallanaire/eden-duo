@@ -4,6 +4,7 @@
 // SPDX-FileCopyrightText: Copyright 2024 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include <cstdlib>
 #include <optional>
 #include <vector>
 
@@ -37,6 +38,16 @@ s32 NormalizeSwapInterval(f32* out_speed_scale, s32 swap_interval) {
         }
 
         swap_interval = 1;
+    }
+
+    // EDEN_FORCE_SWAP_INTERVAL=N presents every Nth vsync regardless of what the game asks for
+    // (1 lets a 30 fps game that paces by present interval render at up to 60 fps).
+    static const s32 forced_interval = [] {
+        const char* value = std::getenv("EDEN_FORCE_SWAP_INTERVAL");
+        return value ? std::atoi(value) : 0;
+    }();
+    if (forced_interval >= 1 && forced_interval <= 4) {
+        swap_interval = forced_interval;
     }
 
     return swap_interval;
