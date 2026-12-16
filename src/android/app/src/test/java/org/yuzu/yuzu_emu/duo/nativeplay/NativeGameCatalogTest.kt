@@ -79,11 +79,12 @@ class NativeGameCatalogTest {
 
     @Test
     fun distinguishesBothWonderProgramsAndExcludesOlderSwitch1Builds() {
-        val base = catalog.versions("010015100b514000").single()
+        val baseVersions = catalog.versions("010015100b514000")
         val edition = catalog.versions("040015100B514001").single()
 
-        assertEquals(327680L, base.version)
-        assertEquals(NativeEngine.PEANUTS, base.engine)
+        assertEquals(listOf(262144L, 327680L), baseVersions.map { it.version }.sorted())
+        assertTrue(baseVersions.all { it.engine == NativeEngine.PEANUTS })
+        val base = baseVersions.first { it.version == 327680L }
         assertEquals(NativeEngine.BANANA, edition.engine)
         val editionBuild = NativeGameBuild(
             edition.programId,

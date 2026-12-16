@@ -1,7 +1,7 @@
 # The Peanuts distribution this Duet Plus embeds (checked by src/android/settings.gradle.kts when
 # -PduetPeanutsSourceDir is given). Update both lines together when syncing Peanuts.
-# commit: the private distribution (dist/duet-20261202: upstream Peanuts Native 0.1.10 merged into a13bcaaaa, 2026-12-02)
+# commit: the private distribution (dist/duet-20261217: tapionallanaire/peanuts-native main 80278d31e, Peanuts Native 0.2.2 + fork fixes, 2026-12-17)
 # dmsh_vk_chain: DMSH_VK_CHAIN of that source (dm/gfx/nvn/dmsh_chain_vk.h); it changes with every
 #   translator or Vulkan chain change, so an older Peanuts source can never pass this check
-commit d141301e082c1057ac1a169e3ea96ef175efc171
-dmsh_vk_chain e695eed83dd7
+commit 80278d31ed2bef666f9719109e0ddf467ea1e184
+dmsh_vk_chain eaa4ac5e3da9
